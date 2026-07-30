@@ -1,5 +1,6 @@
 #include "Game.h"
 #include "../Config/GameConfig.h"
+#include "level.h"
 
 Game::Game()
 {
@@ -135,7 +136,10 @@ void Game::go() const
 	//This function reads the position where the user clicks to determine the desired operation
 	int x, y;
 	bool isExit = false;
-
+	int current_level = 1;//حطيته واحد عشان اول ما المستخدم يبدا يبدا من مستوي رقم 1 علطول
+	int remaining_time;
+	level currentLevel(current_level);
+	remaining_time = currentLevel.get_time_level();
 	//Change the title
 	pWind->ChangeTitle("- - - - - - - - - - Farm Frenzy (CIE101-project) - - - - - - - - - -");
 
