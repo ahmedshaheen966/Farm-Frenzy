@@ -34,12 +34,44 @@ void Chick::moveStep()
 	cout << "Icon Chick Clicked" << endl;
 }
 
+// Phase 1 - Task 4
 Cow::Cow(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : Animal(r_pGame, r_point, r_width, r_height, img_path)
-{}
+{
+	isSick = false;
+}
+
+void Cow:: setSick(bool state)
+{
+	isSick = state;
+
+}
 
 void Cow::moveStep()
 {
-	//TO DO: add code for cleanup and game exit here
+	
 	cout << "Icon Cow Clicked" << endl;
 
+}
+
+void Cow::draw() const
+{
+	window* pWind = pGame->getWind();
+
+	if (isSick)
+	{
+		pWind->DrawImage("images\\COW_SICK.jpg", RefPoint.x, RefPoint.y, width, height);
+	}
+	else
+	{
+		pWind->DrawImage("images\\COW.jpg", RefPoint.x, RefPoint.y, width, height);
+	}
+}
+
+Wolf::Wolf(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : Animal(r_pGame, r_point, r_width, r_height, img_path)
+{
+}
+
+void Wolf::moveStep()
+{
+	cout << "Wolf Clicked" << endl;
 }
