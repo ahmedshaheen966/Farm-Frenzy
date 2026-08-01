@@ -1,60 +1,33 @@
+// StatusBar.cpp
 #include "StatusBar.h"
-#include "../Core/Game.h"
 #include "../Config/GameConfig.h"
+#include "../Core/Game.h"
+#include <string>
+using namespace std;
 
-StatusBar::StatusBar(Game* pGame, point p, int width, int height) : Drawable(pGame, p, width, height)
+StatusBar::StatusBar(Game* r_pGame, point r_point, int r_width, int r_height) : Drawable(r_pGame, r_point, r_width, r_height)
 {
-	timer = 0;
-	level = 1;
-	goal = 0;
-	animalCount = 0;
-}
-
-StatusBar::~StatusBar()
-{
-}
-
-void StatusBar::setTimer(int t)
-{
-	timer = t;
-}
-
-void StatusBar::setLevel(int lvl)
-{
-	level = lvl;
-}
-
-void StatusBar::setGoal(int g)
-{
-	goal = g;
-}
-
-void StatusBar::setAnimalCount(int count)
-{
-	animalCount = count;
 }
 
 void StatusBar::draw() const
 {
-	window* pWind = pGame->getWind();
+    window* pWind = pGame->getWind();
 
-	pWind->SetPen(BLACK, 2);
-	pWind->DrawLine(0, RefPoint.y, pWind->GetWidth(), RefPoint.y);
+    int barY = pWind->GetHeight() - config.statusBarHeight;
 
-	pWind->SetPen(DARKBLUE, 1);
-	pWind->SetFont(18, BOLD, BY_NAME, "Arial");
+    pWind->SetPen(BLACK, 2);
+    pWind->DrawLine(0, barY, pWind->GetWidth(), barY);
 
-	string timerText = "Timer: " + to_string(timer) + "s";
-	string levelText = "Level: " + to_string(level);
-	string goalText = "Goal: $" + to_string(goal);
-	string animalsText = "Animals: " + to_string(animalCount);
+    string timer_txt = "Timer: " + to_string(pGame->timer);
+    string goal_txt = "Goal: " + to_string(pGame->goal);
+    string level_txt = "Level: " + to_string(pGame->level);
+    string animal_count_txt = "Animals: " + to_string(pGame->animalCount);
 
-	int textY = RefPoint.y + 10;
+    int textY = barY + 5;
 
-	pWind->DrawString(30, textY, timerText);
-	pWind->DrawString(220, textY, levelText);
-	pWind->DrawString(410, textY, goalText);
-	pWind->DrawString(600, textY, animalsText);
+    pWind->DrawText(timer_txt, 10, textY);
+    pWind->DrawText(goal_txt, 150, textY);
+    pWind->DrawText(level_txt, 290, textY);
+    pWind->DrawText(animal_count_txt, 400, textY);
 }
-
 
