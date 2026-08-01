@@ -20,24 +20,23 @@ public:
 	virtual void moveStep();
 };
 
-// Phase 1 - Task 4
 class Cow : public Animal
 {
 private:
-	bool isSick;
-
+	string normal_image_path;
+	string sick_image_path;
 public:
+	bool isSick;
+	int productCount;
 	Cow(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-	void setSick(bool state);
-	virtual void draw() const override;
+	void draw() const override;
 	virtual void moveStep();
+	void getSick();
 };
 
 class Wolf : public Animal
 {
-
 public:
 	Wolf(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-	
 	virtual void moveStep();
 };
