@@ -27,6 +27,30 @@ public:
     void onClick();
 };
 
+class CowIcon : public ToolbarIcon
+{
+public:
+    CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+
+    virtual void onClick();
+};
+
+class WolfIcon : public ToolbarIcon
+{
+public:
+    WolfIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+
+    virtual void onClick();
+};
+
+class FoodAreaIcon : public ToolbarIcon
+{
+public:
+    FoodAreaIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+
+    virtual void onClick();
+};
+
 class PauseIcon : public ToolbarIcon
 {
 public:
@@ -66,6 +90,9 @@ enum ICONS
     ICON_RESUME,
     ICON_SAVE,
     ICON_LOAD,
+    ICON_Cow,
+    ICON_Wolf,
+    ICON_FoodArea,
     ICON_EXIT,
     ICON_COUNT
 };
