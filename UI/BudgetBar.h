@@ -2,11 +2,11 @@
 #define BUDGETBAR_H
 
 #include "../CMUgraphicsLib/CMUgraphics.h"
-#include "Drawable.h"
+#include "../Core/Drawable.h" // Update path if Drawable is in a different folder
 #include <string>
 #include <ctime>
 
-// Forward declarations
+// Forward declarations of game objects
 class Chick;
 class Cow;
 class Dog;
@@ -24,6 +24,7 @@ enum BudgetBarIconType {
 
 // ============================================================================
 // BASE ICON CLASS
+// Inherits from your Drawable struct which provides RefPoint, width, height, and pGame
 // ============================================================================
 class BudgetbarIcon : public Drawable {
 protected:
@@ -74,7 +75,7 @@ public:
 // ============================================================================
 class DogIcon : public BudgetbarIcon {
 public:
-	Dog** dogList; // Declared explicitly to resolve C2039/C2065
+	Dog** dogList; 
 	point positions[10];
 	int count;
 
@@ -90,7 +91,7 @@ public:
 // ============================================================================
 class WaterIcon : public BudgetbarIcon {
 public:
-	Water** WaterList; // Declared with matching case to resolve C2039/C2065
+	Water** WaterList; 
 	point positions[15];
 	time_t spawnTime[15];
 	int count;
