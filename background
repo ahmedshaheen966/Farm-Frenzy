@@ -1,5 +1,4 @@
-// Task 8b: Draw the Background / Field Boundaries
-// ============================================================
+
 class Field : public Drawable {
 private:
     int x, y;           // top-left corner of playing area
