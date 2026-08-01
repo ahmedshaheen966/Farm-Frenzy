@@ -1,3 +1,4 @@
+
 #pragma once
 #include "../Core/Drawable.h"
 #include "../Entities/Animal.h"
@@ -18,7 +19,8 @@ private:
 public:
     string image_path;
     BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void draw() const override;
+    ~BudgetbarIcon();
+    void draw() const override;
     virtual void onClick() = 0;
 };
 
@@ -28,8 +30,8 @@ public:
     Chick** chickList;
     int count = 0;
     ChickIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    ~ChickIcon() override;
-    virtual void onClick();
+    ~ChickIcon();
+    void onClick();
 };
 
 enum ANIMAL_ICONS
@@ -45,7 +47,7 @@ private:
     string iconsImages[ANIMAL_COUNT];
 public:
     Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height);
-    ~Budgetbar() override;
+    ~Budgetbar();
     void draw() const override;
     bool handleClick(int x, int y);
 };
