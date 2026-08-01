@@ -13,7 +13,6 @@ BudgetbarIcon::BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_he
 
 void BudgetbarIcon::draw() const
 {
-	//draw image of this object
 	window* pWind = pGame->getWind();
 	pWind->DrawImage(image_path, RefPoint.x, RefPoint.y, width, height);
 }
@@ -36,7 +35,7 @@ void ChickIcon::draw() const
 	pWind->DrawString(RefPoint.x + 5, RefPoint.y + height - 20, countStr);
 }
 
-//added cow icon
+
 CowIcon::CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : BudgetbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {
 	cowList = new Cow * [15];
@@ -92,7 +91,7 @@ void ChickIcon::onClick()
 		positions[count] = p;
 		chickList[count]->draw();
 
-		// Draw the order number
+		
 		window* pWind = pGame->getWind();
 		pWind->SetPen(BLUE, 2);
 		pWind->SetFont(18, BOLD, BY_NAME, "Arial");
@@ -100,7 +99,7 @@ void ChickIcon::onClick()
 		pWind->DrawString(p.x + 10, p.y - 20, orderStr);
 
 		count++;
-		this->draw(); // Redraw the icon to update the counter text (x1, x2, etc.)
+		this->draw(); 
 	}
 }
 
@@ -219,7 +218,7 @@ void WaterIcon::draw() const
         else
         {
             WaterList[i]->draw();
-            point p = positions[i];    // FIXED — use our saved position
+            point p = positions[i];   
             pWind->SetPen(BLUE, 2);
             pWind->SetFont(18, BOLD, BY_NAME, "Arial");
             string countStr = to_string(secondsLeft);
@@ -255,12 +254,9 @@ void WaterIcon::onClick()
 			p.x = dist1(gen);
 			p.y = dist2(gen);
 
-			// Warehouse is roughly at X: 900-1050, Y: 150-280
-			// We check if the new point 'p' falls inside that box
 			bool insideWarehouseX = (p.x > 850 && p.x < 1060);
 			bool insideWarehouseY = (p.y > 100 && p.y < 300);
 
-			// If NOT in warehouse, the position is valid!
 			if (!(insideWarehouseX && insideWarehouseY)) {
 				invalidPosition = false;
 			}
@@ -288,8 +284,7 @@ void WaterIcon::onClick()
 
 Budgetbar::Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height) : Drawable(r_pGame, r_point, r_width, r_height)
 {
-	//First prepare List of images for each icon
-	//To control the order of these images in the menu, reoder them in enum ICONS above	
+	
 	iconsImages[ICON_COW] = "images\\cow.jpg";
 	iconsImages[ICON_CHICK] = "images\\chick.jpg";
 	iconsImages[ICON_WATER] = "images\\water.jfif";
@@ -302,8 +297,7 @@ Budgetbar::Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height) : 
 	iconsList = new BudgetbarIcon * [ANIMAL_COUNT];
 	
 	iconsList[ICON_COW] = new CowIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_COW]);
-	p.x += config.iconWidth;
-	//For each icon in the tool bar create an object 
+	p.x += config.iconWidth; 
 	iconsList[ICON_CHICK] = new ChickIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_CHICK]);
 	p.x += config.iconWidth;
     iconsList[ICON_WATER] = new WaterIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_WATER]);
@@ -312,7 +306,6 @@ Budgetbar::Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height) : 
     p.x += config.iconWidth;
 }
 
-//cahnged to Animal count 
 Budgetbar::~Budgetbar()
 {
 	for (int i = 0; i < ANIMAL_COUNT; i++)   
@@ -328,12 +321,10 @@ void Budgetbar::draw() const
 	window* pWind = pGame->getWind();
 	pWind->SetPen(BLUE, 1);
     pWind->SetFont(20, BOLD, ROMAN);
-    pWind->DrawString(config.windWidth - 300, config.toolBarHeight-25, "Cow: $200 | Chick: $100 | Water: $10");
+    pWind->DrawString(config.windWidth - 300, config.toolBarHeight-25, "Cow: 200 EGP | Chick: 100 EGP | Water: 10 EGP");
 	pWind->SetPen(BLACK, 3);
 	pWind->DrawLine(0, 2*config.toolBarHeight, pWind->GetWidth(), 2*config.toolBarHeight);
 }
-
-
 
 	void Budgetbar::drawAnimals() const
 {
@@ -358,7 +349,6 @@ void Budgetbar::draw() const
         if (chickIcon->chickList[i] != nullptr)
         {
             chickIcon->chickList[i]->draw();
-            // ADD THIS — redraw the order number
             pWind->DrawString(chickIcon->positions[i].x + 10, chickIcon->positions[i].y - 20, to_string(i + 1));
         }
     }
@@ -376,11 +366,8 @@ void Budgetbar::draw() const
 }
 bool Budgetbar::handleClick(int x, int y)
 {
-	if (x > ANIMAL_COUNT * config.iconWidth)	//click outside toolbar boundaries
+	if (x > ANIMAL_COUNT * config.iconWidth)	
 		return false;
-
-
-
 	
 
 	int clickedIconIndex = (x / config.iconWidth);
@@ -431,8 +418,6 @@ void Budgetbar::moveAnimals()
 		{
 			chickIcon->chickList[i]->moveStep();
 			chickIcon->chickList[i]->update();   
-
-			// Sync the position array so the 'Order Number' follows the chick
 			chickIcon->positions[i] = chickIcon->chickList[i]->getRefPoint();
 		}
 	}
@@ -474,10 +459,10 @@ void Budgetbar::handleAnimalBreeding()
 				chickIcon->chickList[nextIndex] = new Chick(pGame, babyPos, 30, 30, "images\\chick.jfif");
 				chickIcon->positions[nextIndex] = babyPos;
 				
-				chickIcon->count++; // Increase total chick counter
-				chickIcon->draw();  // Redraw the store button text counter (e.g. x2 -> x3)
+				chickIcon->count++; 
+				chickIcon->draw(); 
 
-				return; // Exit immediately so we don't spawn multiple babies in one frame
+				return; 
 			}
 		}
 	}
