@@ -2,6 +2,7 @@
 #include "../Core/Drawable.h"
 #include "../Entities/Animal.h"
 #include "../Config/GameConfig.h"
+#include "../Entities/FoodArea.h"   
 #include <random>
 #include <limits>
 #include <string>
@@ -58,7 +59,8 @@ enum ANIMAL_ICONS
     ICON_CHICK,
     ICON_COW,
     ICON_WOLF,
-    ANIMAL_COUNT
+    ANIMAL_COUNT,
+    ICON_FOODAREA,
 };
 
 class Budgetbar : public Drawable
