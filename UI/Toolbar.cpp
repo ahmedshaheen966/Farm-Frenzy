@@ -77,8 +77,6 @@ void ExitIcon::onClick()
 
 Toolbar::Toolbar(Game* r_pGame, point r_point, int r_width, int r_height) : Drawable(r_pGame, r_point, r_width, r_height)
 {
-	//First prepare List of images for each icon
-	//To control the order of these images in the menu, reoder them in enum ICONS above	
 	iconsImages[ICON_RESTART] = "images\\RESTART.jpg";
 	iconsImages[ICON_PAUSE] = "images\\PAUSE.jpg";
 	iconsImages[ICON_RESUME] = "images\\RESUME.jpg";
@@ -124,11 +122,11 @@ void Toolbar::draw() const
 
 bool Toolbar::handleClick(int x, int y)
 {
-	if (x > ICON_COUNT * config.iconWidth)	//click outside toolbar boundaries
+	if (x > ICON_COUNT * config.iconWidth)	
 		return false;
 
 	int clickedIconIndex = (x / config.iconWidth);
-	iconsList[clickedIconIndex]->onClick();	//execute onClick action of clicled icon
+	iconsList[clickedIconIndex]->onClick();	
 
 	if (clickedIconIndex == ICON_EXIT) return true;
 
