@@ -1,8 +1,8 @@
-#include "Budgetbar.h"
+#include "BudgetBar.h"
 #include "../Config/GameConfig.h"
 #include "../Core/Game.h"
 
-// Included animal & item headers so member functions (moveStep, update, getRefPoint, etc.) are fully known
+// Include your interactive object headers here so their member functions are recognized
 #include "Chick.h"
 #include "Cow.h"
 #include "Dog.h"
@@ -26,7 +26,9 @@ BudgetbarIcon::BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_he
 
 void BudgetbarIcon::draw() const
 {
+	// Correctly accesses the pGame pointer inherited from Drawable
 	window* pWind = pGame->getWind();
+	// Correctly accesses RefPoint inherited from Drawable
 	pWind->DrawImage(image_path, RefPoint.x, RefPoint.y, width, height);
 }
 
@@ -58,7 +60,7 @@ void ChickIcon::onClick()
 	cout << "Icon Chick Clicked" << endl;
 
 	if (pGame->budget >= 100 && count < 15) {
-		pGame->budget -= 100;
+		pGame->budget -= 100; // Directly modifies public integer 'budget' in Game.h
 
 		point p;
 		std::random_device rd;
@@ -81,7 +83,7 @@ void ChickIcon::onClick()
 			bool insideWarehouseY = (p.y > 100 && p.y < 300);
 
 			if (!(insideWarehouseX && insideWarehouseY)) {
-				invalidPosition = false; // Spot is clear
+				invalidPosition = false; 
 			}
 		} while (invalidPosition);
 
@@ -190,7 +192,7 @@ void DogIcon::draw() const
 void DogIcon::onClick()
 {
 	if (pGame->budget < 300) {
-		pGame->printMessage("Not enough budget to buy a Dog! (Cost: $300)");
+		pGame->printMessage("Not enough budget to buy a Dog! (Cost: $300)"); // Correctly accesses printMessage from Game.h
 		return;
 	}
 	if (count >= 10) {
@@ -477,7 +479,6 @@ void Budgetbar::handleAnimalBreeding()
 				babyPos.x = p1.x + 15;
 				babyPos.y = p1.y + 15;
 
-				// Our custom "chick.jfif" path.
 				chickIcon->chickList[nextIndex] = new Chick(pGame, babyPos, 30, 30, "images\\chick.jfif");
 				chickIcon->positions[nextIndex] = babyPos;
 
