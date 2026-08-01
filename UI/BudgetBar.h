@@ -28,6 +28,7 @@ public:
     Chick** chickList;
     int count = 0;
     ChickIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+    ~ChickIcon() override;
     virtual void onClick();
 };
 
@@ -44,7 +45,7 @@ private:
     string iconsImages[ANIMAL_COUNT];
 public:
     Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height);
-    ~Budgetbar();
+    ~Budgetbar() override;
     void draw() const override;
     bool handleClick(int x, int y);
 };
