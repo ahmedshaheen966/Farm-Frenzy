@@ -48,10 +48,10 @@ public:
     virtual void onClick();
 };
 
-class LoadIcon : public ToolbarIcon
+class LoadGameIcon : public ToolbarIcon
 {
 public:
-    LoadIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+    LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
     virtual void onClick();
 };
 
@@ -73,7 +73,8 @@ private:
     string iconsImages[ICON_COUNT];
 public:
     Toolbar(Game* r_pGame, point r_point, int r_width, int r_height);
-    ~Toolbar();
+    ~Toolbar() override;
     void draw() const override;
     bool handleClick(int x, int y);
 };
+
