@@ -1,108 +1,129 @@
-#pragma once
-#include<string>
-#include "../Core/Drawable.h"
-#include "../Entities/Animal.h"
-#include "../Config/GameConfig.h"
-#include <random>
-#include <limits>
+#ifndef BUDGETBAR_H
+#define BUDGETBAR_H
 
+#include "../CMUgraphicsLib/CMUgraphics.h"
+#include "Drawable.h"
+#include <string>
+#include <ctime>
 
-const int range_min_x = 50;
-const int range_max_x = config.windWidth - 50;
-const int range_min_y = (config.toolBarHeight * 2) + 50;
-const int range_max_y = config.windHeight - config.statusBarHeight - 50;
+// Forward declarations
+class Chick;
+class Cow;
+class Dog;
+class Water;
 
+// Enum for indexing icons in the toolbar
+enum BudgetBarIconType {
+	ICON_COW,
+	ICON_CHICK,
+	ICON_WATER,
+	ICON_DOG,
+	ANIMAL_COUNT, // Total number of interactive icons (4)
+	ICON_EXIT
+};
 
-class BudgetbarIcon :public Drawable
-{
+// ============================================================================
+// BASE ICON CLASS
+// ============================================================================
+class BudgetbarIcon : public Drawable {
 protected:
-	string image_path;
+	std::string image_path;
+
 public:
-	
-	BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+	BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, std::string img_path);
+	virtual ~BudgetbarIcon() {}
+
 	virtual void draw() const override;
-	virtual void onClick() = 0;   
+	virtual void onClick() = 0;
 };
 
-class ChickIcon : public BudgetbarIcon
-{
+// ============================================================================
+// CHICK ICON
+// ============================================================================
+class ChickIcon : public BudgetbarIcon {
 public:
-	Chick** chickList; 
-	int count = 0;
-point positions[15];
-	ChickIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-	virtual void onClick();
- void draw() const ;
-int CountGetter() const {
-	return count;
-}
+	Chick** chickList;
+	point positions[15];
+	int count;
+
+	ChickIcon(Game* r_pGame, point r_point, int r_width, int r_height, std::string img_path);
+	virtual ~ChickIcon() { delete[] chickList; }
+
+	virtual void draw() const override;
+	virtual void onClick() override;
 };
 
-
+// ============================================================================
+// COW ICON
+// ============================================================================
 class CowIcon : public BudgetbarIcon {
 public:
 	Cow** cowList;
-	int count =0 ;
-point positions[15];
-	CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-	virtual void onClick();
- void draw() const ;
-int CountGetter() const{
-	return count;
-}
+	point positions[15];
+	int count;
+
+	CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, std::string img_path);
+	virtual ~CowIcon() { delete[] cowList; }
+
+	virtual void draw() const override;
+	virtual void onClick() override;
 };
 
-class WaterIcon : public BudgetbarIcon
-{
+// ============================================================================
+// DOG ICON
+// ============================================================================
+class DogIcon : public BudgetbarIcon {
 public:
-	Water** WaterList;
-	int count = 0;
- time_t spawnTime[15];
-point positions[15];
-	WaterIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-	void draw() const;
-	virtual void onClick();
-};
-
-class DogIcon : public BudgetbarIcon
-{
-public:
-	Dog** dogList;
-	int count = 0;
+	Dog** dogList; // Declared explicitly to resolve C2039/C2065
 	point positions[10];
-	DogIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-	virtual void onClick();
-	void draw() const;
+	int count;
+
+	DogIcon(Game* r_pGame, point r_point, int r_width, int r_height, std::string img_path);
+	virtual ~DogIcon() { delete[] dogList; }
+
+	virtual void draw() const override;
+	virtual void onClick() override;
 };
 
-enum ANIMAL_ICONS 
-{
+// ============================================================================
+// WATER ICON
+// ============================================================================
+class WaterIcon : public BudgetbarIcon {
+public:
+	Water** WaterList; // Declared with matching case to resolve C2039/C2065
+	point positions[15];
+	time_t spawnTime[15];
+	int count;
 
-	ICON_COW,
-	ICON_CHICK,
-    ICON_WATER,
-    ICON_DOG,
+	WaterIcon(Game* r_pGame, point r_point, int r_width, int r_height, std::string img_path);
+	virtual ~WaterIcon() { delete[] WaterList; }
 
-	ANIMAL_COUNT		
+	virtual void draw() const override;
+	virtual void onClick() override;
 };
 
-class Budgetbar : public Drawable
-{
+// ============================================================================
+// MAIN BUDGETBAR CONTROLLER
+// ============================================================================
+class Budgetbar : public Drawable {
 private:
-	string iconsImages[10];
+	BudgetbarIcon** iconsList;
+	std::string iconsImages[ANIMAL_COUNT];
 
 public:
 	Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height);
 	~Budgetbar();
-    BudgetbarIcon** iconsList; 
-	void draw() const override;
-    int getAnimalCount() const;
-    int getCowCount() const;
-    int getChickCount() const;
+
+	virtual void draw() const override;
 	void drawAnimals() const;
-void moveAnimals();
-	bool handleClick(int x, int y);	
-void handleAnimalBreeding();
+	bool handleClick(int x, int y);
+
+	int getAnimalCount() const;
+	int getCowCount() const;
+	int getChickCount() const;
+
+	void moveAnimals();
+	void handleAnimalBreeding();
 };
 
-
+#endif // BUDGETBAR_H
