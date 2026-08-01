@@ -138,6 +138,7 @@ Budgetbar::Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height) :
     iconsImages[ICON_CHICK] = "images\\chick.jpg";
     iconsImages[ICON_COW]   = "images\\cow_icon.jpg";
     iconsImages[ICON_WOLF]  = "images\\Wolf_icon.jpg";
+    iconsImages[ICON_FOODAREA]  = "images\\FoodArea_icon.jpg";
 
     point p;
     p.x = 0;
@@ -151,6 +152,9 @@ Budgetbar::Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height) :
     p.x += config.iconWidth;
 
     iconsList[ICON_WOLF] = new WolfIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_WOLF]);
+    p.x += config.iconWidth;
+
+    iconsList[ICON_FOODAREA] = new FoodArea(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_FOOD]);
     p.x += config.iconWidth;
 }
 Budgetbar::~Budgetbar()
