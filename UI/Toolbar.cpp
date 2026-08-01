@@ -32,6 +32,35 @@ void ExitIcon::onClick()
 {
 }
 
+CowIcon::CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
+{
+}
+
+void CowIcon::onClick()
+{
+    cout << "Cow Icon Clicked" << endl;
+}
+
+
+WolfIcon::WolfIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
+{
+}
+
+void WolfIcon::onClick()
+{
+    cout << "Wolf Icon Clicked" << endl;
+}
+
+
+FoodAreaIcon::FoodAreaIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
+{
+}
+
+void FoodAreaIcon::onClick()
+{
+    cout << "Food Area Icon Clicked" << endl;
+}
+
 PauseIcon::PauseIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {}
 
@@ -104,6 +133,9 @@ Toolbar::Toolbar(Game* r_pGame, point r_point, int r_width, int r_height) : Draw
     iconsImages[ICON_SAVE] = "";
     iconsImages[ICON_LOAD] = "";
     iconsImages[ICON_EXIT] = "images\\EXIT.jpg";
+    iconsImages[ICON_Cow] = "images\\Cow.jpg";
+    iconsImages[ICON_Wolf] = "images\\Wolf.jpg";
+    iconsImages[ICON_FoodArea] = "images\\FoodArea.jpg";
 
     point p;
     p.x = 0;
@@ -127,6 +159,19 @@ Toolbar::Toolbar(Game* r_pGame, point r_point, int r_width, int r_height) : Draw
     p.x += config.iconWidth;
 
     iconsList[ICON_EXIT] = new ExitIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_EXIT]);
+
+    iconsList[ICON_Cow] = new CowIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_Cow]);
+
+    p.x += config.iconWidth;
+
+    iconsList[ICON_Wolf] = new WolfIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_Wolf]);
+
+    p.x += config.iconWidth;
+
+    iconsList[ICON_FoodArea] = new FoodAreaIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_FoodArea]);
+
+    p.x += config.iconWidth;
+}
 }
 
 Toolbar::~Toolbar()
