@@ -18,16 +18,7 @@ void StatusBar::draw() const
     pWind->SetPen(BLACK, 2);
     pWind->DrawLine(0, barY, pWind->GetWidth(), barY);
 
-    string timer_txt = "Timer: " + to_string(pGame->timer);
-    string goal_txt = "Goal: " + to_string(pGame->goal);
-    string level_txt = "Level: " + to_string(pGame->level);
-    string animal_count_txt = "Animals: " + to_string(pGame->animalCount);
-
     int textY = barY + 5;
-
-    pWind->DrawText(timer_txt, 10, textY);
-    pWind->DrawText(goal_txt, 150, textY);
-    pWind->DrawText(level_txt, 290, textY);
-    pWind->DrawText(animal_count_txt, 400, textY);
+    pWind->DrawString(10, textY, "Farm Frenzy");
 }
 
