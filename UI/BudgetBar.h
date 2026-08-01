@@ -1,4 +1,3 @@
-
 #pragma once
 #include "../Core/Drawable.h"
 #include "../Entities/Animal.h"
