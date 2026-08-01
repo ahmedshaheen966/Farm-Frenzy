@@ -33,9 +33,31 @@ public:
     void onClick();
 };
 
+class CowIcon : public BudgetbarIcon
+{
+public:
+    Cow** cowList;
+    int count = 0;
+    CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+    ~CowIcon();
+    void onClick();
+};
+
+class WolfIcon : public BudgetbarIcon
+{
+public:
+    Wolf** wolfList;
+    int count = 0;
+    WolfIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+    ~WolfIcon();
+    void onClick();
+};
+
 enum ANIMAL_ICONS
 {
     ICON_CHICK,
+    ICON_COW,
+    ICON_WOLF,
     ANIMAL_COUNT
 };
 
