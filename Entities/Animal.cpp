@@ -34,7 +34,7 @@ void Chick::moveStep()
 	cout << "Icon Chick Clicked" << endl;
 }
 
-// Phase 1 - Task 4
+
 Cow::Cow(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) :
 	Animal(r_pGame, r_point, r_width, r_height, img_path)
 {
