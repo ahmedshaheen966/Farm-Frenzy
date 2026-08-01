@@ -38,7 +38,7 @@ PauseIcon::PauseIcon(Game* r_pGame, point r_point, int r_width, int r_height, st
 void PauseIcon::draw() const
 {
     window* pWind = pGame->getWind();
-    pWind->SetBrush(200, 200, 200);
+    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
     pWind->SetPen(BLACK, 1);
     pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
     pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "P");
@@ -54,7 +54,7 @@ ResumeIcon::ResumeIcon(Game* r_pGame, point r_point, int r_width, int r_height, 
 void ResumeIcon::draw() const
 {
     window* pWind = pGame->getWind();
-    pWind->SetBrush(200, 200, 200);
+    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
     pWind->SetPen(BLACK, 1);
     pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
     pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "R");
@@ -70,7 +70,7 @@ SaveIcon::SaveIcon(Game* r_pGame, point r_point, int r_width, int r_height, stri
 void SaveIcon::draw() const
 {
     window* pWind = pGame->getWind();
-    pWind->SetBrush(200, 200, 200);
+    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
     pWind->SetPen(BLACK, 1);
     pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
     pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "S");
@@ -86,7 +86,7 @@ LoadGameIcon::LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_heig
 void LoadGameIcon::draw() const
 {
     window* pWind = pGame->getWind();
-    pWind->SetBrush(200, 200, 200);
+    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
     pWind->SetPen(BLACK, 1);
     pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
     pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "L");
