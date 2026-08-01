@@ -1,4 +1,4 @@
-// StatusBar.cpp
+
 #include "StatusBar.h"
 #include "../Config/GameConfig.h"
 #include "../Core/Game.h"
