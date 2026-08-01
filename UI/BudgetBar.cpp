@@ -1,4 +1,3 @@
-
 #include "Budgetbar.h"
 #include "../Config/GameConfig.h"
 #include "../Core/Game.h"
@@ -89,11 +88,15 @@ void Budgetbar::draw() const
     pWind->DrawLine(0, 2 * config.toolBarHeight, pWind->GetWidth(), 2 * config.toolBarHeight);
 
     string budget_txt = "Budget: " + to_string(pGame->budget);
+    string animal_buy_txt = "Animals Buying: " + to_string(pGame->animalsBuyingPrice);
+    string water_buy_txt = "Water Buying: " + to_string(pGame->waterBuyingPrice);
 
     int text_y = config.toolBarHeight + 5;
     int text_x = config.iconWidth + 20;
 
     pWind->DrawString(text_x, text_y, budget_txt);
+    pWind->DrawString(text_x + 200, text_y, animal_buy_txt);
+    pWind->DrawString(text_x + 420, text_y, water_buy_txt);
 }
 
 bool Budgetbar::handleClick(int x, int y)
