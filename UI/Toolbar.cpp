@@ -1,4 +1,3 @@
-
 #include "Toolbar.h"
 #include "../Config/GameConfig.h"
 #include "../Core/Game.h"
@@ -36,12 +35,30 @@ void ExitIcon::onClick()
 PauseIcon::PauseIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {}
 
+void PauseIcon::draw() const
+{
+    window* pWind = pGame->getWind();
+    pWind->SetBrush(200, 200, 200);
+    pWind->SetPen(BLACK, 1);
+    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
+    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "P");
+}
+
 void PauseIcon::onClick()
 {
 }
 
 ResumeIcon::ResumeIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {}
+
+void ResumeIcon::draw() const
+{
+    window* pWind = pGame->getWind();
+    pWind->SetBrush(200, 200, 200);
+    pWind->SetPen(BLACK, 1);
+    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
+    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "R");
+}
 
 void ResumeIcon::onClick()
 {
@@ -50,12 +67,30 @@ void ResumeIcon::onClick()
 SaveIcon::SaveIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {}
 
+void SaveIcon::draw() const
+{
+    window* pWind = pGame->getWind();
+    pWind->SetBrush(200, 200, 200);
+    pWind->SetPen(BLACK, 1);
+    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
+    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "S");
+}
+
 void SaveIcon::onClick()
 {
 }
 
 LoadGameIcon::LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {}
+
+void LoadGameIcon::draw() const
+{
+    window* pWind = pGame->getWind();
+    pWind->SetBrush(200, 200, 200);
+    pWind->SetPen(BLACK, 1);
+    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
+    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "L");
+}
 
 void LoadGameIcon::onClick()
 {
@@ -64,10 +99,10 @@ void LoadGameIcon::onClick()
 Toolbar::Toolbar(Game* r_pGame, point r_point, int r_width, int r_height) : Drawable(r_pGame, r_point, r_width, r_height)
 {
     iconsImages[ICON_RESTART] = "images\\RESTART.jpg";
-    iconsImages[ICON_PAUSE] = "images\\PAUSE.jpg";
-    iconsImages[ICON_RESUME] = "images\\RESUME.jpg";
-    iconsImages[ICON_SAVE] = "images\\SAVE.jpg";
-    iconsImages[ICON_LOAD] = "images\\LOAD.jpg";
+    iconsImages[ICON_PAUSE] = "";
+    iconsImages[ICON_RESUME] = "";
+    iconsImages[ICON_SAVE] = "";
+    iconsImages[ICON_LOAD] = "";
     iconsImages[ICON_EXIT] = "images\\EXIT.jpg";
 
     point p;
