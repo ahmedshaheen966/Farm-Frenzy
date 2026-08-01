@@ -1,4 +1,4 @@
-#include "status.h"
+#include "StatusBar.h"
 #include "../Core/Game.h"
 #include "../Config/GameConfig.h"
 
@@ -56,3 +56,5 @@ void StatusBar::draw() const
 	pWind->DrawString(410, textY, goalText);
 	pWind->DrawString(600, textY, animalsText);
 }
+
+
