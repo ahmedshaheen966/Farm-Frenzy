@@ -10,6 +10,10 @@ BudgetbarIcon::BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_he
     image_path = img_path;
 }
 
+BudgetbarIcon::~BudgetbarIcon()
+{
+}
+
 void BudgetbarIcon::draw() const
 {
     window* pWind = pGame->getWind();
@@ -20,22 +24,23 @@ ChickIcon::ChickIcon(Game* r_pGame, point r_point, int r_width, int r_height, st
     BudgetbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {
     chickList = new Chick * [15];
-    for (int i = 0; i < 15; i++) {
+    for (int i = 0; i < 10; i++) {
         chickList[i] = nullptr;
     }
 }
 
 ChickIcon::~ChickIcon()
 {
-    for (int i = 0; i < count; i++)
+    for (int i = 0; i < count; i++) {
         delete chickList[i];
-    delete[] chickList;
+    }
+    delete chickList;
 }
 
 void ChickIcon::onClick()
 {
     cout << "Icon Chick Clicked" << endl;
-    if (pGame->budget >= 100 && count < 15) {
+    if (pGame->budget > 100) {
         pGame->budget = pGame->budget - 100;
         pGame->clearBudget();
         string budget_string = "BUDGET = $" + to_string(pGame->budget);
@@ -71,7 +76,7 @@ Budgetbar::~Budgetbar()
 {
     for (int i = 0; i < ANIMAL_COUNT; i++)
         delete iconsList[i];
-    delete[] iconsList;
+    delete iconsList;
 }
 
 void Budgetbar::draw() const
@@ -84,21 +89,24 @@ void Budgetbar::draw() const
     pWind->DrawLine(0, 2 * config.toolBarHeight, pWind->GetWidth(), 2 * config.toolBarHeight);
 
     string budget_txt = "Budget: " + to_string(pGame->budget);
+    string animal_buy_txt = "Animals Buying: " + to_string(pGame->animalsBuyingPrice);
+    string water_buy_txt = "Water Buying: " + to_string(pGame->waterBuyingPrice);
 
     int text_y = config.toolBarHeight + 5;
     int text_x = config.iconWidth + 20;
 
     pWind->SetPen(BLACK, 1);
-    pWind->DrawString(text_x, text_y, budget_txt);
+    pWind->DrawText(budget_txt, text_x, text_y);
+    pWind->DrawText(animal_buy_txt, text_x + 150, text_y);
+    pWind->DrawText(water_buy_txt, text_x + 320, text_y);
 }
 
 bool Budgetbar::handleClick(int x, int y)
 {
-    if (x < 0 || x >= ANIMAL_COUNT * config.iconWidth)
+    if (x > ANIMAL_COUNT * config.iconWidth)
         return false;
 
     int clickedIconIndex = (x / config.iconWidth);
     iconsList[clickedIconIndex]->onClick();
     return false;
 }
-
