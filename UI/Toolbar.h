@@ -9,7 +9,8 @@ private:
     string image_path;
 public:
     ToolbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void draw() const override;
+    ~ToolbarIcon();
+    void draw() const override;
     virtual void onClick() = 0;
 };
 
@@ -17,42 +18,42 @@ class RestartIcon : public ToolbarIcon
 {
 public:
     RestartIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void onClick();
+    void onClick();
 };
 
 class ExitIcon : public ToolbarIcon
 {
 public:
     ExitIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void onClick();
+    void onClick();
 };
 
 class PauseIcon : public ToolbarIcon
 {
 public:
     PauseIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void onClick();
+    void onClick();
 };
 
 class ResumeIcon : public ToolbarIcon
 {
 public:
     ResumeIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void onClick();
+    void onClick();
 };
 
 class SaveIcon : public ToolbarIcon
 {
 public:
     SaveIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void onClick();
+    void onClick();
 };
 
-class LoadGameIcon : public ToolbarIcon
+class LoadIcon : public ToolbarIcon
 {
 public:
-    LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    virtual void onClick();
+    LoadIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+    void onClick();
 };
 
 enum ICONS
@@ -73,8 +74,7 @@ private:
     string iconsImages[ICON_COUNT];
 public:
     Toolbar(Game* r_pGame, point r_point, int r_width, int r_height);
-    ~Toolbar() override;
+    ~Toolbar();
     void draw() const override;
     bool handleClick(int x, int y);
 };
-
