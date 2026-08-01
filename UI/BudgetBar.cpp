@@ -137,7 +137,7 @@ Budgetbar::Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height) :
 {
     iconsImages[ICON_CHICK] = "images\\chick.jpg";
     iconsImages[ICON_COW]   = "images\\cow_icon.jpg";
-    iconsImages[ICON_WOLF]  = "images\\wolf_icon.jpg";
+    iconsImages[ICON_WOLF]  = "images\\Wolf_icon.jpg";
 
     point p;
     p.x = 0;
