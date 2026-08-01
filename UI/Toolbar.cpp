@@ -50,10 +50,10 @@ void SaveIcon::onClick()
 {
 }
 
-LoadIcon::LoadIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
+LoadGameIcon::LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
 {}
 
-void LoadIcon::onClick()
+void LoadGameIcon::onClick()
 {
 }
 
@@ -84,7 +84,7 @@ Toolbar::Toolbar(Game* r_pGame, point r_point, int r_width, int r_height) : Draw
     iconsList[ICON_SAVE] = new SaveIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_SAVE]);
     p.x += config.iconWidth;
 
-    iconsList[ICON_LOAD] = new LoadIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_LOAD]);
+    iconsList[ICON_LOAD] = new LoadGameIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_LOAD]);
     p.x += config.iconWidth;
 
     iconsList[ICON_EXIT] = new ExitIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_EXIT]);
@@ -94,7 +94,7 @@ Toolbar::~Toolbar()
 {
     for (int i = 0; i < ICON_COUNT; i++)
         delete iconsList[i];
-    delete iconsList;
+    delete[] iconsList;
 }
 
 void Toolbar::draw() const
@@ -109,7 +109,7 @@ void Toolbar::draw() const
 
 bool Toolbar::handleClick(int x, int y)
 {
-    if (x > ICON_COUNT * config.iconWidth)
+    if (x < 0 || x >= ICON_COUNT * config.iconWidth)
         return false;
 
     int clickedIconIndex = (x / config.iconWidth);
@@ -118,4 +118,5 @@ bool Toolbar::handleClick(int x, int y)
     if (clickedIconIndex == ICON_EXIT) return true;
     return false;
 }
+
 
