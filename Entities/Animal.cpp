@@ -35,36 +35,38 @@ void Chick::moveStep()
 }
 
 // Phase 1 - Task 4
-Cow::Cow(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : Animal(r_pGame, r_point, r_width, r_height, img_path)
+Cow::Cow(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) :
+	Animal(r_pGame, r_point, r_width, r_height, img_path)
 {
+	normal_image_path = "images\\cow.jpg";
+	sick_image_path = "images\\cow.png";
 	isSick = false;
-}
-
-void Cow:: setSick(bool state)
-{
-	isSick = state;
-
-}
-
-void Cow::moveStep()
-{
-	
-	cout << "Icon Cow Clicked" << endl;
-
+	productCount = 0;
+	curr_pos = r_point;
+	curr_vel.x = 0;
+	curr_vel.y = 0;
 }
 
 void Cow::draw() const
 {
 	window* pWind = pGame->getWind();
+	if (isSick == true) {
+		pWind->DrawImage(sick_image_path, curr_pos.x, curr_pos.y, width, height);
+	}
+	else {
+		pWind->DrawImage(normal_image_path, curr_pos.x, curr_pos.y, width, height);
+	}
+}
 
-	if (isSick)
-	{
-		pWind->DrawImage("images\\COW_SICK.jpg", RefPoint.x, RefPoint.y, width, height);
-	}
-	else
-	{
-		pWind->DrawImage("images\\COW.jpg", RefPoint.x, RefPoint.y, width, height);
-	}
+void Cow::getSick()
+{
+	isSick = true;
+}
+
+void Cow::moveStep()
+{
+	curr_pos.x = curr_pos.x + curr_vel.x;
+	curr_pos.y = curr_pos.y + curr_vel.y;
 }
 
 Wolf::Wolf(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : Animal(r_pGame, r_point, r_width, r_height, img_path)
