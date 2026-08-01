@@ -8,7 +8,7 @@ protected:
 public:
 	ToolbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
 	virtual void draw() const override;
-	virtual void onClick() = 0;   //The action that should be taken when this icon is clicked
+	virtual void onClick() = 0;   
 };
 
 class RestartIcon : public ToolbarIcon
