@@ -89,16 +89,11 @@ void Budgetbar::draw() const
     pWind->DrawLine(0, 2 * config.toolBarHeight, pWind->GetWidth(), 2 * config.toolBarHeight);
 
     string budget_txt = "Budget: " + to_string(pGame->budget);
-    string animal_buy_txt = "Animals Buying: " + to_string(pGame->animalsBuyingPrice);
-    string water_buy_txt = "Water Buying: " + to_string(pGame->waterBuyingPrice);
 
     int text_y = config.toolBarHeight + 5;
     int text_x = config.iconWidth + 20;
 
-    pWind->SetPen(BLACK, 1);
-    pWind->DrawText(budget_txt, text_x, text_y);
-    pWind->DrawText(animal_buy_txt, text_x + 150, text_y);
-    pWind->DrawText(water_buy_txt, text_x + 320, text_y);
+    pWind->DrawString(text_x, text_y, budget_txt);
 }
 
 bool Budgetbar::handleClick(int x, int y)
