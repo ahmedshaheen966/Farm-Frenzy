@@ -154,7 +154,7 @@ Budgetbar::Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height) :
     iconsList[ICON_WOLF] = new WolfIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_WOLF]);
     p.x += config.iconWidth;
 
-    iconsList[ICON_FOODAREA] = new FoodArea(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_FOOD]);
+    iconsList[ICON_FOODAREA] = new FoodArea(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_FoodArea]);
     p.x += config.iconWidth;
 }
 Budgetbar::~Budgetbar()
