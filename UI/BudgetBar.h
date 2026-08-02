@@ -58,9 +58,9 @@ enum ANIMAL_ICONS
 {
     ICON_CHICK,
     ICON_COW,
-    ICON_WOLF,
-    ANIMAL_COUNT,
+    ICON_WOLF, 
     ICON_FOODAREA,
+    ANIMAL_COUNT,
 };
 
 class Budgetbar : public Drawable
