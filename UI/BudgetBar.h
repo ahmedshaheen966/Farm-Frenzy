@@ -15,7 +15,6 @@ const int range_max_y = config.windHeight - config.statusBarHeight - 50;
 
 class BudgetbarIcon :public Drawable
 {
-private:
 public:
     string image_path;
     BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
