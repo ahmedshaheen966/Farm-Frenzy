@@ -2,7 +2,6 @@
 #include "../Core/Drawable.h"
 #include "../Entities/Animal.h"
 #include "../Config/GameConfig.h"
-#include "../Entities/FoodArea.h"   
 #include <random>
 #include <limits>
 #include <string>
