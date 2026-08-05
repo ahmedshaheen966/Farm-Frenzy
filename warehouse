@@ -1,32 +1,32 @@
 
 class Warehouse : public GameObject {
 private:
-    int x, y;       // position on screen
+    int x, y;       
     int width, height;
-    int capacity;   // total storage capacity
-    int currentStock; // how full it currently is
+    int capacity;   
+    int currentStock; 
 
 public:
     Warehouse(int x, int y, int width, int height, int capacity)
         : x(x), y(y), width(width), height(height),
           capacity(capacity), currentStock(0) {}
 
-    void draw() override {
-        // Body of the warehouse (a simple wooden barn shape)
+    void draw() {
+        
         setColor(BROWN);
         drawRect(x, y, width, height);
 
-        // Roof (a triangle on top of the rectangle)
+        
         setColor(DARK_RED);
         drawLine(x, y, x + width / 2, y - 30);
         drawLine(x + width / 2, y - 30, x + width, y);
         drawLine(x, y, x + width, y);
 
-        // Door
+       
         setColor(BLACK);
         drawRect(x + width / 2 - 10, y + height - 30, 20, 30);
 
-        // Label showing how full it is
+       
         setColor(WHITE);
         drawText(x + 10, y + 10,
                   "Storage: " + std::to_string(currentStock) +
