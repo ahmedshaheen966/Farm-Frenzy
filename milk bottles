@@ -2,25 +2,25 @@
 class MilkBottle : public GameObject {
 private:
     int x, y;
-    int size; // controls bottle scale
+    int size; 
 
 public:
     MilkBottle(int x, int y, int size = 15)
         : x(x), y(y), size(size) {}
 
     void draw() override {
-        // Bottle neck
+        
         setColor(WHITE);
         drawRect(x + size / 3, y, size / 3, size / 2);
 
-        // Bottle body
+      
         drawRect(x, y + size / 2, size, size);
 
-        // Cap
+       
         setColor(RED);
         drawRect(x + size / 3, y - size / 4, size / 3, size / 4);
 
-        // Outline for visibility
+       
         setColor(BLACK);
         drawRectOutline(x, y + size / 2, size, size);
     }
