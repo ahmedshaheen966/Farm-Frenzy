@@ -1,8 +1,8 @@
 
 class Field : public Drawable {
 private:
-    int x, y;           // top-left corner of playing area
-    int width, height;  // size of the playing area
+    int x, y;           
+    int width, height;  
     int borderThickness;
 
 public:
@@ -11,11 +11,11 @@ public:
           borderThickness(borderThickness) {}
 
     void draw() override {
-        // Grass-colored background
+       
         setColor(GREEN);
         drawFilledRect(x, y, width, height);
 
-        // Boundary fence (thick border around the playing area)
+      
         setColor(DARK_BROWN);
         for (int i = 0; i < borderThickness; i++) {
             drawRectOutline(x + i, y + i,
