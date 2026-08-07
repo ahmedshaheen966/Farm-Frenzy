@@ -6,6 +6,5 @@ class StatusBar : public Drawable
 {
 public:
     StatusBar(Game* r_pGame, point r_point, int r_width, int r_height);
-    ~StatusBar();
     void draw() const override;
 };
