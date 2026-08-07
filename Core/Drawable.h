@@ -18,6 +18,6 @@ protected:
 
 public:
 	Drawable(Game* r_pGame, point r_point, int r_width, int r_height);
+	virtual ~Drawable() = default;
 	virtual void draw() const = 0;
 };
-
