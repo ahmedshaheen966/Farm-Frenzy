@@ -1,6 +1,7 @@
 #include "Toolbar.h"
 #include "../Config/GameConfig.h"
 #include "../Core/Game.h"
+#include <fstream>
 using namespace std;
 
 ToolbarIcon::ToolbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : Drawable(r_pGame, r_point, r_width, r_height)
@@ -19,90 +20,99 @@ void ToolbarIcon::draw() const
 }
 
 RestartIcon::RestartIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
-{}
-
-void RestartIcon::onClick()
 {
 }
 
+void RestartIcon::onClick()
+{
+    pGame->budget = 2000;
+    pGame->animalCount = 0;
+    pGame->isPaused = false;
+    pGame->remainingTime = 120; // Resets game timer
+    pGame->printMessage("Game Restarted!");
+}
+
 ExitIcon::ExitIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
-{}
+{
+}
 
 void ExitIcon::onClick()
 {
 }
 
 PauseIcon::PauseIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
-{}
-
-void PauseIcon::draw() const
 {
-    window* pWind = pGame->getWind();
-    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
-    pWind->SetPen(BLACK, 1);
-    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
-    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "P");
 }
+
 
 void PauseIcon::onClick()
 {
+    pGame->pauseGame();
+    pGame->printMessage("Paused...");
 }
 
 ResumeIcon::ResumeIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
-{}
-
-void ResumeIcon::draw() const
 {
-    window* pWind = pGame->getWind();
-    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
-    pWind->SetPen(BLACK, 1);
-    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
-    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "R");
 }
 
 void ResumeIcon::onClick()
 {
+    pGame->resumeGame();
+    pGame->printMessage("Ready...");
 }
 
 SaveIcon::SaveIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
-{}
-
-void SaveIcon::draw() const
 {
-    window* pWind = pGame->getWind();
-    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
-    pWind->SetPen(BLACK, 1);
-    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
-    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "S");
 }
 
 void SaveIcon::onClick()
 {
+    ofstream saveFile("save.txt");
+    if (saveFile.is_open())
+    {
+        saveFile << pGame->currentLevelNum << " "
+            << pGame->budget << " "
+            << pGame->remainingTime << " "
+            << pGame->animalCount << endl;
+        saveFile.close();
+        pGame->printMessage("Game Saved Successfully!");
+    }
+    else
+    {
+        pGame->printMessage("Error Saving Game!");
+    }
 }
 
 LoadGameIcon::LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : ToolbarIcon(r_pGame, r_point, r_width, r_height, img_path)
-{}
-
-void LoadGameIcon::draw() const
 {
-    window* pWind = pGame->getWind();
-    pWind->SetBrush((unsigned char)200, (unsigned char)200, (unsigned char)200);
-    pWind->SetPen(BLACK, 1);
-    pWind->DrawRectangle(RefPoint.x, RefPoint.y, RefPoint.x + width, RefPoint.y + height, FILLED);
-    pWind->DrawString(RefPoint.x + width / 2 - 5, RefPoint.y + height / 2 - 5, "L");
 }
+
 
 void LoadGameIcon::onClick()
 {
+    ifstream loadFile("save.txt");
+    if (loadFile.is_open())
+    {
+        loadFile >> pGame->currentLevelNum
+            >> pGame->budget
+            >> pGame->remainingTime
+            >> pGame->animalCount;
+        loadFile.close();
+        pGame->printMessage("Game Loaded Successfully!");
+    }
+    else
+    {
+        pGame->printMessage("No Saved File Found!");
+    }
 }
 
 Toolbar::Toolbar(Game* r_pGame, point r_point, int r_width, int r_height) : Drawable(r_pGame, r_point, r_width, r_height)
 {
     iconsImages[ICON_RESTART] = "images\\RESTART.jpg";
-    iconsImages[ICON_PAUSE] = "";
-    iconsImages[ICON_RESUME] = "";
-    iconsImages[ICON_SAVE] = "";
-    iconsImages[ICON_LOAD] = "";
+    iconsImages[ICON_PAUSE] = "images\\PAUSE.jpg";
+    iconsImages[ICON_RESUME] = "images\\RESUME.jpg";
+    iconsImages[ICON_SAVE] = "images\\SAVE.jpg";
+    iconsImages[ICON_LOAD] = "images\\LOAD.jpg";
     iconsImages[ICON_EXIT] = "images\\EXIT.jpg";
 
     point p;
@@ -127,15 +137,13 @@ Toolbar::Toolbar(Game* r_pGame, point r_point, int r_width, int r_height) : Draw
     p.x += config.iconWidth;
 
     iconsList[ICON_EXIT] = new ExitIcon(pGame, p, config.iconWidth, config.toolBarHeight, iconsImages[ICON_EXIT]);
-
-}
 }
 
 Toolbar::~Toolbar()
 {
     for (int i = 0; i < ICON_COUNT; i++)
         delete iconsList[i];
-    delete iconsList;
+    delete[] iconsList;
 }
 
 void Toolbar::draw() const
