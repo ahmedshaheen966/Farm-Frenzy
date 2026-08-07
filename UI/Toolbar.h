@@ -31,7 +31,6 @@ class PauseIcon : public ToolbarIcon
 {
 public:
     PauseIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    void draw() const override;
     void onClick();
 };
 
@@ -39,7 +38,6 @@ class ResumeIcon : public ToolbarIcon
 {
 public:
     ResumeIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    void draw() const override;
     void onClick();
 };
 
@@ -47,7 +45,6 @@ class SaveIcon : public ToolbarIcon
 {
 public:
     SaveIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    void draw() const override;
     void onClick();
 };
 
@@ -55,7 +52,6 @@ class LoadGameIcon : public ToolbarIcon
 {
 public:
     LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    void draw() const override;
     void onClick();
 };
 
