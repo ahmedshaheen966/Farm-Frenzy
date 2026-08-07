@@ -12,63 +12,65 @@ const int range_max_x = config.windWidth - 50;
 const int range_min_y = (config.toolBarHeight * 2) + 50;
 const int range_max_y = config.windHeight - config.statusBarHeight - 50;
 
-class BudgetbarIcon :public Drawable
+class BudgetbarIcon : public Drawable
 {
 public:
-    string image_path;
-    BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    ~BudgetbarIcon();
-    void draw() const override;
-    virtual void onClick() = 0;
+	string image_path;
+	BudgetbarIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+	virtual void draw() const override;
+	virtual void onClick() = 0;
 };
 
 class ChickIcon : public BudgetbarIcon
 {
 public:
-    Chick** chickList;
-    int count = 0;
-    ChickIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    ~ChickIcon();
-    void onClick();
+	Chick** chickList;
+	int count = 0;
+	ChickIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+	~ChickIcon() override;
+	virtual void onClick();
 };
 
 class CowIcon : public BudgetbarIcon
 {
 public:
-    Cow** cowList;
-    int count = 0;
-    CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    ~CowIcon();
-    void onClick();
+	Cow** cowList;
+	int count = 0;
+	CowIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+	~CowIcon() override;
+	virtual void onClick();
 };
 
 class WolfIcon : public BudgetbarIcon
 {
 public:
-    Wolf** wolfList;
-    int count = 0;
-    WolfIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
-    ~WolfIcon();
-    void onClick();
+	Wolf** wolfList;
+	int count = 0;
+	WolfIcon(Game* r_pGame, point r_point, int r_width, int r_height, string img_path);
+	~WolfIcon() override;
+	virtual void onClick();
 };
 
 enum ANIMAL_ICONS
 {
-    ICON_CHICK,
-    ICON_COW,
-    ICON_WOLF, 
-    ICON_FOODAREA,
-    ANIMAL_COUNT,
+	ICON_CHICK,
+	ICON_COW,
+	ICON_WOLF,
+	ANIMAL_COUNT
 };
 
 class Budgetbar : public Drawable
 {
 private:
-    BudgetbarIcon** iconsList;
-    string iconsImages[ANIMAL_COUNT];
+	BudgetbarIcon** iconsList;
+	string iconsImages[ANIMAL_COUNT];
 public:
-    Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height);
-    ~Budgetbar();
-    void draw() const override;
-    bool handleClick(int x, int y);
+	Budgetbar(Game* r_pGame, point r_point, int r_width, int r_height);
+	~Budgetbar() override;
+	void draw() const override;
+	bool handleClick(int x, int y);
+
+	ChickIcon* getChickIcon() const { return static_cast<ChickIcon*>(iconsList[ICON_CHICK]); }
+	CowIcon* getCowIcon() const { return static_cast<CowIcon*>(iconsList[ICON_COW]); }
+	WolfIcon* getWolfIcon() const { return static_cast<WolfIcon*>(iconsList[ICON_WOLF]); }
 };
