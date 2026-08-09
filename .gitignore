@@ -1,6 +1,9 @@
 .vs/
 Debug/
 Release/
+<<<<<<< HEAD
 farm-frenzy.exe
+=======
+>>>>>>> origin/main
 *.suo
 *.user

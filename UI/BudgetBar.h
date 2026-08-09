@@ -70,8 +70,15 @@ public:
 	void draw() const override;
 	bool handleClick(int x, int y);
 
+<<<<<<< HEAD
 	// Getters for game loop tracking
 	ChickIcon* getChickIcon() const { return static_cast<ChickIcon*>(iconsList[ICON_CHICK]); }
 	CowIcon* getCowIcon() const { return static_cast<CowIcon*>(iconsList[ICON_COW]); }
 	WolfIcon* getWolfIcon() const { return static_cast<WolfIcon*>(iconsList[ICON_WOLF]); }
 };
+=======
+	ChickIcon* getChickIcon() const { return static_cast<ChickIcon*>(iconsList[ICON_CHICK]); }
+	CowIcon* getCowIcon() const { return static_cast<CowIcon*>(iconsList[ICON_COW]); }
+	WolfIcon* getWolfIcon() const { return static_cast<WolfIcon*>(iconsList[ICON_WOLF]); }
+};
+>>>>>>> origin/main

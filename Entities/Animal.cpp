@@ -74,6 +74,7 @@ int Animal::getEatenFoodCount() const
 	return eatenFoodCount;
 }
 
+<<<<<<< HEAD
 // Task 14
 void Animal::moveTowardFood(point foodPos)
 {
@@ -89,6 +90,8 @@ void Animal::moveTowardFood(point foodPos)
 	RefPoint = curr_pos;
 }
 
+=======
+>>>>>>> origin/main
 Chick::Chick(Game* r_pGame, point r_point, int r_width, int r_height, string img_path) : Animal(r_pGame, r_point, r_width, r_height, img_path)
 {
 }
@@ -117,7 +120,11 @@ void Cow::draw() const
 {
 	window* pWind = pGame->getWind();
 	if (isSick)
+<<<<<<< HEAD
 		pWind->DrawImage("images\\COW_SICK.jpg", RefPoint.x, RefPoint.y, width, height); //Task 37
+=======
+		pWind->DrawImage("images\\COW_SICK.jpg", RefPoint.x, RefPoint.y, width, height);
+>>>>>>> origin/main
 	else
 		pWind->DrawImage(image_path, RefPoint.x, RefPoint.y, width, height);
 }
@@ -126,6 +133,7 @@ Wolf::Wolf(Game* r_pGame, point r_point, int r_width, int r_height, string img_p
 {
 }
 
+<<<<<<< HEAD
 // Task 16
 void Wolf::moveStep()
 {
@@ -139,3 +147,9 @@ void Wolf::moveStep()
 	handleBoundaryCollision();
 	RefPoint = curr_pos;
 }
+=======
+void Wolf::moveStep()
+{
+	Animal::moveStep();
+}
+>>>>>>> origin/main

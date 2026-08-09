@@ -8,6 +8,7 @@ This file was last modified on 05.16.1999
 
 #include "version.h"
 
+<<<<<<< HEAD
 #ifdef __cplusplus
 extern "C" {
 #endif
@@ -19,4 +20,9 @@ int jpegload(const char *cpFileName, unsigned short *uspWidth, unsigned short *u
 }
 #endif
 
+=======
+/* Load a JPEG image */
+int jpegload(const char *cpFileName, unsigned short *uspWidth, unsigned short *uspHeight, unsigned char **ucpImageData);
+
+>>>>>>> origin/main
 #endif /*JPEGLOAD_H */

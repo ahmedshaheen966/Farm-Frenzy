@@ -15,7 +15,10 @@ Game::Game()
 	createStatusBar();
 	drawFieldBoundary();
 	createFoodArea();
+<<<<<<< HEAD
 	setupLevelWolves(); 
+=======
+>>>>>>> origin/main
 }
 
 Game::~Game()
@@ -84,6 +87,7 @@ void Game::createStatusBar()
 	gameStatusBar = new StatusBar(this, statusbarUpperleft, config.windWidth, config.statusBarHeight);
 }
 
+<<<<<<< HEAD
 // Task 17
 void Game::createFoodArea()
 {
@@ -91,6 +95,14 @@ void Game::createFoodArea()
 	foodAreaPos.x = config.windWidth / 2 - 60;
 	foodAreaPos.y = (config.toolBarHeight * 2) + 80;
 	gameFoodArea = new FoodArea(this, foodAreaPos, 120, 120, "images\\Food area.jpg", "images\\grass.jpg");
+=======
+void Game::createFoodArea()
+{
+	point foodAreaPos;
+	foodAreaPos.x = config.windWidth / 2 - 40;
+	foodAreaPos.y = (config.toolBarHeight * 2) + 100;
+	gameFoodArea = new FoodArea(this, foodAreaPos, 80, 80, "images\\Food area.jpg");
+>>>>>>> origin/main
 }
 
 void Game::drawFieldBoundary() const
@@ -166,6 +178,7 @@ window* Game::getWind() const
 	return pWind;
 }
 
+<<<<<<< HEAD
 // Task 36
 void Game::setupLevelWolves()
 {
@@ -190,6 +203,8 @@ void Game::setupLevelWolves()
 	}
 }
 
+=======
+>>>>>>> origin/main
 void Game::go()
 {
 	int x, y;
@@ -221,10 +236,16 @@ void Game::go()
 		// 3. Movement and Collisions (Only when NOT paused)
 		if (!isPaused)
 		{
+<<<<<<< HEAD
 			// Task 30 & 14: Move animals & bounce on boundaries
 			point foodPos = gameFoodArea->getPos();
 			for (int i = 0; i < chickIcon->count; i++) chickIcon->chickList[i]->moveTowardFood(foodPos);
 			for (int i = 0; i < cowIcon->count; i++)   cowIcon->cowList[i]->moveTowardFood(foodPos);
+=======
+			// Task 30: Move animals & bounce on boundaries
+			for (int i = 0; i < chickIcon->count; i++) chickIcon->chickList[i]->moveStep();
+			for (int i = 0; i < cowIcon->count; i++)   cowIcon->cowList[i]->moveStep();
+>>>>>>> origin/main
 			for (int i = 0; i < wolfIcon->count; i++)  wolfIcon->wolfList[i]->moveStep();
 
 			// Task 31: Farm animals eat food
@@ -305,6 +326,7 @@ void Game::go()
 		pWind->UpdateBuffer();
 
 		// 6. Handle Mouse Input
+<<<<<<< HEAD
 		click = pWind->GetMouseClick(x, y); // Task 33
 		if (click != NO_CLICK)
 		{
@@ -342,6 +364,18 @@ void Game::go()
 				{
 					isExit = gameBudgetbar->handleClick(x, y);
 				}
+=======
+		click = pWind->GetMouseClick(x, y);
+		if (click != NO_CLICK)
+		{
+			if (y >= 0 && y < config.toolBarHeight)
+			{
+				isExit = gameToolbar->handleClick(x, y);
+			}
+			else if (y >= config.toolBarHeight && y < 2 * config.toolBarHeight)
+			{
+				isExit = gameBudgetbar->handleClick(x, y);
+>>>>>>> origin/main
 			}
 		}
 
@@ -358,5 +392,9 @@ void Game::go()
 		}
 
 	} while (!isExit);
+<<<<<<< HEAD
 
 }
+=======
+}
+>>>>>>> origin/main

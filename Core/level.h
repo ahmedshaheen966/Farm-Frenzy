@@ -14,4 +14,8 @@ public:
 	bool check_level_gool(int current_budget) const;
 	bool check_time_level(int current_time) const;
 
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> origin/main

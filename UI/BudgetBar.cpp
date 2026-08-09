@@ -187,4 +187,8 @@ bool Budgetbar::handleClick(int x, int y)
 	int clickedIconIndex = (x / config.iconWidth);
 	iconsList[clickedIconIndex]->onClick();
 	return false;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

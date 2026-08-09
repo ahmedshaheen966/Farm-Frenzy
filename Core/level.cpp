@@ -48,4 +48,8 @@ bool level::check_level_gool(int current_budget) const {
 
 bool level::check_time_level(int current_time) const {
 	return current_time <= 0; 
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

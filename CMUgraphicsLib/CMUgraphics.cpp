@@ -964,12 +964,20 @@ void window::DrawPolygon(const int* ipX, const int* ipY, const int iVertices, co
 		break;
 
 	  default:
+<<<<<<< HEAD
 		delete[] ptVertices;
+=======
+		delete ptVertices;
+>>>>>>> origin/main
 	    cout << "Fatal Error: You have tried to use an invalid or unimplemented drawstyle!" << endl;
 		break;
 	}
 
+<<<<<<< HEAD
 	delete[] ptVertices;
+=======
+	delete ptVertices;
+>>>>>>> origin/main
 }
 
 void window::DrawCircle(const int iX, const int iY, const int iRadius, const drawstyle dsStyle) {
@@ -1161,7 +1169,11 @@ void window::DrawString(const int iX, const int iY, const string strText) {
 void window::DrawInteger(const int iX, const int iY, const long lNumber) {
     
 	char cTmpStorage[128];
+<<<<<<< HEAD
 	sprintf(cTmpStorage, "%ld", lNumber);
+=======
+	sprintf(cTmpStorage, "%d", lNumber);
+>>>>>>> origin/main
     DrawString(iX, iY, cTmpStorage);
 }
 
@@ -1199,7 +1211,11 @@ void window::GetStringSize(int &iWidth, int &iHeight, const string strText) {
 void window::GetIntegerSize(int &iWidth, int &iHeight, const long lNumber) {
 
 	char cTmpStorage[128];
+<<<<<<< HEAD
 	sprintf(cTmpStorage, "%ld", lNumber);
+=======
+	sprintf(cTmpStorage, "%d", lNumber);
+>>>>>>> origin/main
     GetStringSize(iWidth, iHeight, cTmpStorage);
 
 }

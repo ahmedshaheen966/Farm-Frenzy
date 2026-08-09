@@ -1,4 +1,5 @@
 
+<<<<<<< HEAD
 Farm Frenzy build and run instructions
 --------------------------------------
 Requirements: Windows and a 64-bit MinGW-w64 g++ compiler. The MSYS2 UCRT64
@@ -13,6 +14,8 @@ executable here rather than from another working directory.
 Visual Studio users can alternatively open graphics_prj.sln and build the
 Win32 Debug or Release configuration with the matching C++ desktop toolset.
 
+=======
+>>>>>>> origin/main
 Documentation for the CMUgraphics package is found in Manual.txt.
 
 Release notes for Version 1.2 of the package

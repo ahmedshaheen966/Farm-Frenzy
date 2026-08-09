@@ -133,6 +133,12 @@
     <ClCompile Include="Core\Game.cpp">
       <Filter>Core</Filter>
     </ClCompile>
+<<<<<<< HEAD
+=======
+    <ClCompile Include="Core\GameObject.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+>>>>>>> origin/main
     <ClCompile Include="UI\BudgetBar.cpp">
       <Filter>UI</Filter>
     </ClCompile>
@@ -142,10 +148,16 @@
     <ClCompile Include="Entities\Animal.cpp">
       <Filter>Entities</Filter>
     </ClCompile>
+<<<<<<< HEAD
     <ClCompile Include="CMUgraphicsLib\colors.cpp" />
     <ClCompile Include="Entities\FoodArea.cpp" />
     <ClCompile Include="Core\level.cpp" />
     <ClCompile Include="UI\StatusBar.cpp" />
+=======
+    <ClCompile Include="level.cpp">
+      <Filter>Core</Filter>
+    </ClCompile>
+>>>>>>> origin/main
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="CMUgraphicsLib\auxil.h">
@@ -214,6 +226,12 @@
     <ClInclude Include="Core\Game.h">
       <Filter>Core</Filter>
     </ClInclude>
+<<<<<<< HEAD
+=======
+    <ClInclude Include="Core\GameObject.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+>>>>>>> origin/main
     <ClInclude Include="UI\BudgetBar.h">
       <Filter>UI</Filter>
     </ClInclude>
@@ -226,8 +244,14 @@
     <ClInclude Include="Config\GameConfig.h">
       <Filter>Config</Filter>
     </ClInclude>
+<<<<<<< HEAD
     <ClInclude Include="Entities\FoodArea.h" />
     <ClInclude Include="Core\level.h" />
     <ClInclude Include="UI\StatusBar.h" />
+=======
+    <ClInclude Include="level.h">
+      <Filter>Core</Filter>
+    </ClInclude>
+>>>>>>> origin/main
   </ItemGroup>
 </Project>

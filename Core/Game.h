@@ -30,7 +30,10 @@ public:
 	int animalsBuyingPrice = 100;
 	int waterBuyingPrice = 50;
 	bool isPaused = false;
+<<<<<<< HEAD
 	void setupLevelWolves(); // task 36
+=======
+>>>>>>> origin/main
 
 	Game();
 	~Game();
@@ -59,4 +62,8 @@ public:
 	void go();
 
 	window* getWind() const;
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> origin/main

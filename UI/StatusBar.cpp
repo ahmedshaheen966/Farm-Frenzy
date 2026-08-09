@@ -29,4 +29,8 @@ void StatusBar::draw() const
     pWind->DrawString(300, textY, goal_txt);
     pWind->DrawString(450, textY, level_txt);
     pWind->DrawString(600, textY, animal_count_txt);
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

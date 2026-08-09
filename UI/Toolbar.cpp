@@ -23,7 +23,10 @@ RestartIcon::RestartIcon(Game* r_pGame, point r_point, int r_width, int r_height
 {
 }
 
+<<<<<<< HEAD
 // Task 27: Restart Game Logic
+=======
+>>>>>>> origin/main
 void RestartIcon::onClick()
 {
     pGame->budget = 2000;
@@ -45,7 +48,11 @@ PauseIcon::PauseIcon(Game* r_pGame, point r_point, int r_width, int r_height, st
 {
 }
 
+<<<<<<< HEAD
 // Task 26: Pause Action
+=======
+
+>>>>>>> origin/main
 void PauseIcon::onClick()
 {
     pGame->pauseGame();
@@ -56,7 +63,10 @@ ResumeIcon::ResumeIcon(Game* r_pGame, point r_point, int r_width, int r_height, 
 {
 }
 
+<<<<<<< HEAD
 // Task 26: Resume Action
+=======
+>>>>>>> origin/main
 void ResumeIcon::onClick()
 {
     pGame->resumeGame();
@@ -67,7 +77,10 @@ SaveIcon::SaveIcon(Game* r_pGame, point r_point, int r_width, int r_height, stri
 {
 }
 
+<<<<<<< HEAD
 // Task 28: Save Game State to File
+=======
+>>>>>>> origin/main
 void SaveIcon::onClick()
 {
     ofstream saveFile("save.txt");
@@ -90,7 +103,11 @@ LoadGameIcon::LoadGameIcon(Game* r_pGame, point r_point, int r_width, int r_heig
 {
 }
 
+<<<<<<< HEAD
 // Task 29: Load Game State from File
+=======
+
+>>>>>>> origin/main
 void LoadGameIcon::onClick()
 {
     ifstream loadFile("save.txt");
@@ -169,4 +186,8 @@ bool Toolbar::handleClick(int x, int y)
 
     if (clickedIconIndex == ICON_EXIT) return true;
     return false;
+<<<<<<< HEAD
 }
+=======
+}
+>>>>>>> origin/main

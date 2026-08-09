@@ -76,4 +76,8 @@ public:
     ~Toolbar();
     void draw() const override;
     bool handleClick(int x, int y);
+<<<<<<< HEAD
 };
+=======
+};
+>>>>>>> origin/main

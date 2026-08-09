@@ -10,7 +10,11 @@ public:
 	GameObject(Game* r_pGame, point ref, int r_width, int r_height, color fc, color bc);
 	virtual void draw() const = 0; //for a game object to draw itself on the screen
 	void setRefPoint(point p);
+<<<<<<< HEAD
 	bool CollisionDetection(const GameObject& gObj) const;
+=======
+	bool CollisionDetection(const GameObject& gObj);
+>>>>>>> origin/main
 
 	//-- The following functions should be supported by the shape class
 	//-- It should be overridden by each inherited shape
@@ -22,3 +26,7 @@ public:
 	//virtual void collisionAction() = 0;    //action that should be performed upon collision
 
 };
+<<<<<<< HEAD
+=======
+
+>>>>>>> origin/main
